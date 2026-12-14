@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="1024" height="1024" role="img" aria-label="TR@CE logo: the @ drawn as a ring of linked accounts">
-  <title>TR@CE</title>
-  <circle cx="50" cy="50" r="13.5" fill="none" stroke="#4FD1B5" stroke-width="10"/>
-  <path d="M63.5,35 V56 C63.5,64.5 68.5,68.5 75.5,67.8 C82,67.2 86.4,64 88.6,60.4 A40,40 0 1 0 60.4,88.6" fill="none" stroke="#F6F5F0" stroke-width="9.5" stroke-linecap="round"/>
-  <circle cx="80.6" cy="24.3" r="8.5" fill="#F6F5F0"/>
-  <circle cx="30" cy="15.4" r="8.5" fill="#F6F5F0"/>
-  <circle cx="12.4" cy="63.7" r="8.5" fill="#F6F5F0"/>
-  <circle cx="60.4" cy="88.6" r="10" fill="#4FD1B5"/>
-</svg>
