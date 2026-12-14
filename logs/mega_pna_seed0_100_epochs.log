@@ -1,0 +1,527 @@
+2026-11-25 10:02:58 /home/trace0609/miniconda3/envs/megagnn/lib/python3.9/site-packages/outdated/__init__.py:36: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+2026-11-25 10:02:58   from pkg_resources import parse_version
+2026-11-25 10:03:03 /home/trace0609/miniconda3/envs/megagnn/lib/python3.9/site-packages/torch_geometric/graphgym/imports.py:14: UserWarning: Please install 'pytorch_lightning' via  'pip install pytorch_lightning' in order to use GraphGym
+2026-11-25 10:03:03   warnings.warn("Please install 'pytorch_lightning' via  "
+2026-11-25 10:03:04 /home/trace0609/miniconda3/envs/megagnn/lib/python3.9/site-packages/pydantic/_internal/_generate_schema.py:2249: UnsupportedFieldAttributeWarning: The 'repr' attribute with value False was provided to the `Field()` function, which has no effect in the context it was used. 'repr' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+2026-11-25 10:03:04   warnings.warn(
+2026-11-25 10:03:04 /home/trace0609/miniconda3/envs/megagnn/lib/python3.9/site-packages/pydantic/_internal/_generate_schema.py:2249: UnsupportedFieldAttributeWarning: The 'frozen' attribute with value True was provided to the `Field()` function, which has no effect in the context it was used. 'frozen' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+2026-11-25 10:03:04   warnings.warn(
+2026-11-25 10:03:07 [*] Run ID 0: seed=0
+2026-11-25 10:03:07     Starting now: 2026-11-25 10:03:07.273348
+2026-11-25 10:03:11 [*] Loaded dataset 'Small-HI' from 'AML':
+2026-11-25 10:03:11   HeteroData(
+2026-11-25 10:03:11   node={
+2026-11-25 10:03:11     x=[515088, 1],
+2026-11-25 10:03:11     num_nodes=515088,
+2026-11-25 10:03:11   },
+2026-11-25 10:03:11   (node, to, node)={
+2026-11-25 10:03:11     edge_index=[2, 3248921],
+2026-11-25 10:03:11     edge_attr=[3248921, 4],
+2026-11-25 10:03:11     y=[3248921],
+2026-11-25 10:03:11     timestamps=[3248921],
+2026-11-25 10:03:11     split_mask=[3248921],
+2026-11-25 10:03:11     simp_edge_batch=[3248921],
+2026-11-25 10:03:11   },
+2026-11-25 10:03:11   (node, rev_to, node)={
+2026-11-25 10:03:11     edge_index=[2, 3248921],
+2026-11-25 10:03:11     edge_attr=[3248921, 4],
+2026-11-25 10:03:11     simp_edge_batch=[3248921],
+2026-11-25 10:03:11   }
+2026-11-25 10:03:11 )
+2026-11-25 10:03:11   num graphs: 3
+2026-11-25 10:03:11   avg num_nodes/graph: 171696
+2026-11-25 10:03:11   num node features: {'node': 1}
+2026-11-25 10:03:11   num edge features: {('node', 'to', 'node'): 4, ('node', 'rev_to', 'node'): 4}
+2026-11-25 10:03:11 Load dataset
+2026-11-25 10:03:12 Create train loader
+2026-11-25 10:03:13 Create val/test loader
+2026-11-25 10:03:14 GNNEdgeModel(
+2026-11-25 10:03:14   (drop): Dropout(p=0.1, inplace=False)
+2026-11-25 10:03:14   (input_drop): Dropout(p=0.0, inplace=False)
+2026-11-25 10:03:14   (encoder): FeatureEncoder(
+2026-11-25 10:03:14     (node_encoder): HeteroRawNodeEncoder(
+2026-11-25 10:03:14       (linear): ModuleDict(
+2026-11-25 10:03:14         (node): Linear(in_features=2, out_features=20, bias=True)
+2026-11-25 10:03:14       )
+2026-11-25 10:03:14       (encoder): ModuleDict()
+2026-11-25 10:03:14     )
+2026-11-25 10:03:14     (edge_encoder): HeteroRawEdgeEncoder(
+2026-11-25 10:03:14       (linear): ModuleDict(
+2026-11-25 10:03:14         (node__to__node): Linear(in_features=4, out_features=20, bias=True)
+2026-11-25 10:03:14         (node__rev_to__node): Linear(in_features=4, out_features=20, bias=True)
+2026-11-25 10:03:14       )
+2026-11-25 10:03:14     )
+2026-11-25 10:03:14   )
+2026-11-25 10:03:14   (gnn): GNNHelper(
+2026-11-25 10:03:14     (drop): Dropout(p=0.1, inplace=False)
+2026-11-25 10:03:14     (input_drop): Dropout(p=0.0, inplace=False)
+2026-11-25 10:03:14     (activation): ReLU()
+2026-11-25 10:03:14     (convs): ModuleList(
+2026-11-25 10:03:14       (0-1): 2 x HeteroConv(num_relations=2)
+2026-11-25 10:03:14     )
+2026-11-25 10:03:14     (edge_aggrs): ModuleList(
+2026-11-25 10:03:14       (0-1): 2 x HeteroMultiEdgeAggregator(
+2026-11-25 10:03:14         (aggregators): ModuleList(
+2026-11-25 10:03:14           (0-1): 2 x PnaAggregator(
+2026-11-25 10:03:14             (agg): DegreeScalerAggregation()
+2026-11-25 10:03:14             (lin): Linear(in_features=240, out_features=20, bias=True)
+2026-11-25 10:03:14           )
+2026-11-25 10:03:14         )
+2026-11-25 10:03:14       )
+2026-11-25 10:03:14     )
+2026-11-25 10:03:14     (emlps): ModuleList(
+2026-11-25 10:03:14       (0-1): 2 x ModuleDict(
+2026-11-25 10:03:14         (node__to__node): Sequential(
+2026-11-25 10:03:14           (0): Linear(in_features=60, out_features=20, bias=True)
+2026-11-25 10:03:14           (1): ReLU()
+2026-11-25 10:03:14           (2): Linear(in_features=20, out_features=20, bias=True)
+2026-11-25 10:03:14         )
+2026-11-25 10:03:14         (node__rev_to__node): Sequential(
+2026-11-25 10:03:14           (0): Linear(in_features=60, out_features=20, bias=True)
+2026-11-25 10:03:14           (1): ReLU()
+2026-11-25 10:03:14           (2): Linear(in_features=20, out_features=20, bias=True)
+2026-11-25 10:03:14         )
+2026-11-25 10:03:14       )
+2026-11-25 10:03:14     )
+2026-11-25 10:03:14     (norms): ModuleList(
+2026-11-25 10:03:14       (0-1): 2 x BatchNorm1d(20, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+2026-11-25 10:03:14     )
+2026-11-25 10:03:14   )
+2026-11-25 10:03:14   (post_mp): HeteroGNNEdgeHead(
+2026-11-25 10:03:14     (layer_post_mp): Sequential(
+2026-11-25 10:03:14       (0): Linear(60, 50, bias=True)
+2026-11-25 10:03:14       (1): ReLU()
+2026-11-25 10:03:14       (2): Dropout(p=0.1, inplace=False)
+2026-11-25 10:03:14       (3): Linear(50, 25, bias=True)
+2026-11-25 10:03:14       (4): ReLU()
+2026-11-25 10:03:14       (5): Dropout(p=0.1, inplace=False)
+2026-11-25 10:03:14       (6): Linear(25, 1, bias=True)
+2026-11-25 10:03:14     )
+2026-11-25 10:03:14   )
+2026-11-25 10:03:14 )
+2026-11-25 10:03:14 ablation:
+2026-11-25 10:03:14   random_grouping: False
+2026-11-25 10:03:14 bn:
+2026-11-25 10:03:14   eps: 1e-05
+2026-11-25 10:03:14   mom: 0.1
+2026-11-25 10:03:14 cfg_dest: /home/trace0609/MEGA-GNN-TMLR/results_mega_pna_seed0_100_epochs/AML-Small-HI-MEGA-PNA/0/config.yaml
+2026-11-25 10:03:14 custom_metrics: []
+2026-11-25 10:03:14 dataset:
+2026-11-25 10:03:14   add_ports: False
+2026-11-25 10:03:14   augment_feature: []
+2026-11-25 10:03:14   augment_feature_dims: []
+2026-11-25 10:03:14   augment_feature_repr: original
+2026-11-25 10:03:14   augment_label: 
+2026-11-25 10:03:14   augment_label_dims: 0
+2026-11-25 10:03:14   cache_load: False
+2026-11-25 10:03:14   cache_save: False
+2026-11-25 10:03:14   collapse_rate: 0.0
+2026-11-25 10:03:14   dir: /home/trace0609/data
+2026-11-25 10:03:14   edge_dim: 128
+2026-11-25 10:03:14   edge_encoder: True
+2026-11-25 10:03:14   edge_encoder_bn: False
+2026-11-25 10:03:14   edge_encoder_name: Hetero_Raw
+2026-11-25 10:03:14   edge_encoder_num_types: 0
+2026-11-25 10:03:14   edge_message_ratio: 0.8
+2026-11-25 10:03:14   edge_negative_sampling_ratio: 1.0
+2026-11-25 10:03:14   edge_train_mode: all
+2026-11-25 10:03:14   encoder: True
+2026-11-25 10:03:14   encoder_bn: True
+2026-11-25 10:03:14   encoder_dim: 128
+2026-11-25 10:03:14   encoder_name: db
+2026-11-25 10:03:14   format: AML
+2026-11-25 10:03:14   fraudgt_ports: False
+2026-11-25 10:03:14   full_one_edge_feats: False
+2026-11-25 10:03:14   infer_link_label: None
+2026-11-25 10:03:14   label_column: none
+2026-11-25 10:03:14   label_table: none
+2026-11-25 10:03:14   location: local
+2026-11-25 10:03:14   name: Small-HI
+2026-11-25 10:03:14   new_random_each_batch: False
+2026-11-25 10:03:14   node_encoder: True
+2026-11-25 10:03:14   node_encoder_bn: False
+2026-11-25 10:03:14   node_encoder_name: Hetero_Raw
+2026-11-25 10:03:14   node_encoder_num_types: 0
+2026-11-25 10:03:14   permute_ports: False
+2026-11-25 10:03:14   port_emb_dim: 8
+2026-11-25 10:03:14   rand_split: False
+2026-11-25 10:03:14   random_edge_feats: False
+2026-11-25 10:03:14   remove_feature: False
+2026-11-25 10:03:14   resample_disjoint: False
+2026-11-25 10:03:14   resample_negative: False
+2026-11-25 10:03:14   reverse_mp: True
+2026-11-25 10:03:14   shuffle_split: True
+2026-11-25 10:03:14   slic_compactness: 10
+2026-11-25 10:03:14   split: [0.8, 0.1, 0.1]
+2026-11-25 10:03:14   split_mode: random
+2026-11-25 10:03:14   synthetic_label_family: A
+2026-11-25 10:03:14   task: hetero_edge
+2026-11-25 10:03:14   task_entity: ('node', 'to', 'node')
+2026-11-25 10:03:14   task_type: classification
+2026-11-25 10:03:14   to_undirected: False
+2026-11-25 10:03:14   transductive: True
+2026-11-25 10:03:14   transform: none
+2026-11-25 10:03:14   tu_simple: True
+2026-11-25 10:03:14 device: cuda:0
+2026-11-25 10:03:14 example_arg: example
+2026-11-25 10:03:14 example_group:
+2026-11-25 10:03:14   example_arg: example
+2026-11-25 10:03:14 gnn:
+2026-11-25 10:03:14   A_embed: True
+2026-11-25 10:03:14   K: 10
+2026-11-25 10:03:14   act: relu
+2026-11-25 10:03:14   agg: add
+2026-11-25 10:03:14   alpha: 0.1
+2026-11-25 10:03:14   attn_dropout: 0.0
+2026-11-25 10:03:14   attn_final_linear: False
+2026-11-25 10:03:14   attn_final_linear_bn: False
+2026-11-25 10:03:14   attn_heads: 1
+2026-11-25 10:03:14   batch_norm: True
+2026-11-25 10:03:14   batchnorm: False
+2026-11-25 10:03:14   clear_feature: True
+2026-11-25 10:03:14   dim_edge: 20
+2026-11-25 10:03:14   dim_hidden: 64
+2026-11-25 10:03:14   dim_inner: 20
+2026-11-25 10:03:14   dropout: 0.1
+2026-11-25 10:03:14   edge_updates: True
+2026-11-25 10:03:14   flow: source_to_target
+2026-11-25 10:03:14   head: hetero_edge
+2026-11-25 10:03:14   hops: 7
+2026-11-25 10:03:14   input_dropout: 0.0
+2026-11-25 10:03:14   jumping_knowledge: False
+2026-11-25 10:03:14   keep_edge: 0.5
+2026-11-25 10:03:14   l2norm: True
+2026-11-25 10:03:14   layer_norm: False
+2026-11-25 10:03:14   layer_type: PNA
+2026-11-25 10:03:14   layers_mp: 2
+2026-11-25 10:03:14   layers_post_mp: 2
+2026-11-25 10:03:14   layers_pre_mp: 0
+2026-11-25 10:03:14   msg_direction: single
+2026-11-25 10:03:14   multi_edge_agg: True
+2026-11-25 10:03:14   multi_edge_agg_gt_edge_gate: False
+2026-11-25 10:03:14   multi_edge_agg_gt_num_heads: 2
+2026-11-25 10:03:14   multi_edge_agg_type: pna
+2026-11-25 10:03:14   normalize_adj: False
+2026-11-25 10:03:14   output_l2_norm: False
+2026-11-25 10:03:14   residual: True
+2026-11-25 10:03:14   self_msg: concat
+2026-11-25 10:03:14   skip_every: 1
+2026-11-25 10:03:14   stage_type: stack
+2026-11-25 10:03:14   towers: 5
+2026-11-25 10:03:14   use_edge_feats: True
+2026-11-25 10:03:14   use_linear: False
+2026-11-25 10:03:14 gpu_mem: False
+2026-11-25 10:03:14 gt:
+2026-11-25 10:03:14   act: relu
+2026-11-25 10:03:14   attn_dropout: 0.0
+2026-11-25 10:03:14   attn_heads: 1
+2026-11-25 10:03:14   attn_mask: Edge
+2026-11-25 10:03:14   attn_mechanism: linear
+2026-11-25 10:03:14   batch_norm: False
+2026-11-25 10:03:14   cluster_size: 1000
+2026-11-25 10:03:14   dim_hidden: 64
+2026-11-25 10:03:14   dropout: 0.0
+2026-11-25 10:03:14   edge_weight: True
+2026-11-25 10:03:14   ffn: none
+2026-11-25 10:03:14   full_graph: True
+2026-11-25 10:03:14   gamma: 1e-05
+2026-11-25 10:03:14   head: hetero_edge
+2026-11-25 10:03:14   hops: 2
+2026-11-25 10:03:14   input_dropout: 0.0
+2026-11-25 10:03:14   jumping_knowledge: False
+2026-11-25 10:03:14   l2_norm: False
+2026-11-25 10:03:14   layer_norm: False
+2026-11-25 10:03:14   layer_type: SANLayer
+2026-11-25 10:03:14   layers: 3
+2026-11-25 10:03:14   layers_post_gt: 0
+2026-11-25 10:03:14   layers_pre_gt: 0
+2026-11-25 10:03:14   pna_degrees: []
+2026-11-25 10:03:14   residual: Fixed
+2026-11-25 10:03:14   sparse_clustering: lsh
+2026-11-25 10:03:14   virtual_nodes: 0
+2026-11-25 10:03:14 mega:
+2026-11-25 10:03:14   
+2026-11-25 10:03:14 megagt:
+2026-11-25 10:03:14   cluster_size: 10000
+2026-11-25 10:03:14 mem:
+2026-11-25 10:03:14   inplace: False
+2026-11-25 10:03:14 metric_agg: argmax
+2026-11-25 10:03:14 metric_best: f1
+2026-11-25 10:03:14 model:
+2026-11-25 10:03:14   edge_decoding: dot
+2026-11-25 10:03:14   graph_pooling: add
+2026-11-25 10:03:14   loss_fun: weighted_cross_entropy
+2026-11-25 10:03:14   loss_fun_weight: [1, 7]
+2026-11-25 10:03:14   match_upper: True
+2026-11-25 10:03:14   size_average: mean
+2026-11-25 10:03:14   thresh: 0.5
+2026-11-25 10:03:14   type: MegaGNNModel
+2026-11-25 10:03:14 name_tag: 
+2026-11-25 10:03:14 num_threads: 8
+2026-11-25 10:03:14 num_workers: 6
+2026-11-25 10:03:14 optim:
+2026-11-25 10:03:14   base_lr: 0.0008
+2026-11-25 10:03:14   batch_accumulation: 8
+2026-11-25 10:03:14   clip_grad_norm: False
+2026-11-25 10:03:14   clip_grad_norm_value: 2.0
+2026-11-25 10:03:14   lr_decay: 0.1
+2026-11-25 10:03:14   max_epoch: 100
+2026-11-25 10:03:14   min_lr: 0.0
+2026-11-25 10:03:14   momentum: 0.9
+2026-11-25 10:03:14   num_warmup_epochs: 50
+2026-11-25 10:03:14   optimizer: adam
+2026-11-25 10:03:14   reduce_factor: 0.1
+2026-11-25 10:03:14   schedule_patience: 10
+2026-11-25 10:03:14   scheduler: None
+2026-11-25 10:03:14   steps: [30, 60, 90]
+2026-11-25 10:03:14   weight_decay: 1e-05
+2026-11-25 10:03:14 out_dir: /home/trace0609/MEGA-GNN-TMLR/results_mega_pna_seed0_100_epochs/AML-Small-HI-MEGA-PNA
+2026-11-25 10:03:14 pearl:
+2026-11-25 10:03:14   dim_pe: 64
+2026-11-25 10:03:14   enable: False
+2026-11-25 10:03:14   gnn_layer_type: GIN
+2026-11-25 10:03:14   hidden_dim: 64
+2026-11-25 10:03:14   multi_edge_agg: False
+2026-11-25 10:03:14   num_gnn_layers: 3
+2026-11-25 10:03:14   num_samples: 5
+2026-11-25 10:03:14   reverse_mp: False
+2026-11-25 10:03:14   type: add
+2026-11-25 10:03:14   use_edge_attr: False
+2026-11-25 10:03:14   use_gating: False
+2026-11-25 10:03:14   use_in_mpnn: False
+2026-11-25 10:03:14   use_undirected: False
+2026-11-25 10:03:14   which_implementation: original
+2026-11-25 10:03:14 print: both
+2026-11-25 10:03:14 round: 4
+2026-11-25 10:03:14 run_dir: /home/trace0609/MEGA-GNN-TMLR/results_mega_pna_seed0_100_epochs/AML-Small-HI-MEGA-PNA/0
+2026-11-25 10:03:14 seed: 0
+2026-11-25 10:03:14 share:
+2026-11-25 10:03:14   dim_in:
+2026-11-25 10:03:14     node: 1
+2026-11-25 10:03:14     node__rev_to__node: 4
+2026-11-25 10:03:14     node__to__node: 4
+2026-11-25 10:03:14   dim_out: 2
+2026-11-25 10:03:14   num_splits: 3
+2026-11-25 10:03:14 tensorboard_agg: True
+2026-11-25 10:03:14 tensorboard_each_run: False
+2026-11-25 10:03:14 train:
+2026-11-25 10:03:14   add_ego_id: True
+2026-11-25 10:03:14   auto_resume: False
+2026-11-25 10:03:14   batch_size: 4096
+2026-11-25 10:03:14   ckpt_best: True
+2026-11-25 10:03:14   ckpt_clean: True
+2026-11-25 10:03:14   ckpt_period: 25
+2026-11-25 10:03:14   enable_ckpt: True
+2026-11-25 10:03:14   epoch_resume: -1
+2026-11-25 10:03:14   eval_period: 4
+2026-11-25 10:03:14   iter_per_epoch: 512
+2026-11-25 10:03:14   mode: custom
+2026-11-25 10:03:14   neighbor_sizes: [100, 100]
+2026-11-25 10:03:14   neighbor_sizes_dict: 
+2026-11-25 10:03:14   node_per_graph: 32
+2026-11-25 10:03:14   num_parts: 10
+2026-11-25 10:03:14   persistent_workers: True
+2026-11-25 10:03:14   pin_memory: True
+2026-11-25 10:03:14   radius: extend
+2026-11-25 10:03:14   sample_node: False
+2026-11-25 10:03:14   sampler: link_neighbor
+2026-11-25 10:03:14   skip_train_eval: False
+2026-11-25 10:03:14   tqdm: False
+2026-11-25 10:03:14   walk_length: 4
+2026-11-25 10:03:14 val:
+2026-11-25 10:03:14   iter_per_epoch: -1
+2026-11-25 10:03:14   node_per_graph: 32
+2026-11-25 10:03:14   radius: extend
+2026-11-25 10:03:14   sample_node: False
+2026-11-25 10:03:14   sampler: link_neighbor
+2026-11-25 10:03:14   tqdm: False
+2026-11-25 10:03:14 view_emb: False
+2026-11-25 10:03:14 wandb:
+2026-11-25 10:03:14   entity: hcbilgi
+2026-11-25 10:03:14   name: 
+2026-11-25 10:03:14   project: neurips
+2026-11-25 10:03:14   save_dir: /mnt/cagri/exps/results
+2026-11-25 10:03:14   use: False
+2026-11-25 10:03:14   watch_model: False
+2026-11-25 10:03:14 Num parameters: 79171
+2026-11-25 10:03:14 Start from epoch 0
+2026-11-25 10:03:16 +-------------------------------------------+----------------+-------------------+----------+
+2026-11-25 10:03:16 | Layer                                     | Input Shape    | Output Shape      | #Param   |
+2026-11-25 10:03:16 |-------------------------------------------+----------------+-------------------+----------|
+2026-11-25 10:03:16 | GNNEdgeModel                              | [96640, 96640] | [4095, 1], [4095] | 79,171   |
+2026-11-25 10:03:16 | ├─(drop)Dropout                           | --             | --                | --       |
+2026-11-25 10:03:16 | ├─(input_drop)Dropout                     | [96640, 20]    | [96640, 20]       | --       |
+2026-11-25 10:03:16 | ├─(encoder)FeatureEncoder                 | [96640, 96640] | [96640, 96640]    | 260      |
+2026-11-25 10:03:16 | │    └─(node_encoder)HeteroRawNodeEncoder | [96640, 96640] | [96640, 96640]    | 60       |
+2026-11-25 10:03:16 | │    │    └─(linear)ModuleDict            | --             | --                | 60       |
+2026-11-25 10:03:16 | │    │    └─(encoder)ModuleDict           | --             | --                | --       |
+2026-11-25 10:03:16 | │    └─(edge_encoder)HeteroRawEdgeEncoder | [96640, 96640] | [96640, 96640]    | 200      |
+2026-11-25 10:03:16 | │    │    └─(linear)ModuleDict            | --             | --                | 200      |
+2026-11-25 10:03:16 | ├─(gnn)GNNHelper                          | [96640, 96640] | [96640, 96640]    | 74,560   |
+2026-11-25 10:03:16 | │    └─(drop)Dropout                      | [96640, 20]    | [96640, 20]       | --       |
+2026-11-25 10:03:16 | │    └─(input_drop)Dropout                | --             | --                | --       |
+2026-11-25 10:03:16 | │    └─(activation)ReLU                   | [96640, 20]    | [96640, 20]       | --       |
+2026-11-25 10:03:16 | │    └─(convs)ModuleList                  | --             | --                | 48,640   |
+2026-11-25 10:03:16 | │    │    └─(0)HeteroConv                 |                |                   | 24,320   |
+2026-11-25 10:03:16 | │    │    └─(1)HeteroConv                 |                |                   | 24,320   |
+2026-11-25 10:03:16 | │    └─(edge_aggrs)ModuleList             | --             | --                | 19,280   |
+2026-11-25 10:03:16 | │    │    └─(0)HeteroMultiEdgeAggregator  | [96640, 96640] | [96640, 96640]    | 9,640    |
+2026-11-25 10:03:16 | │    │    └─(1)HeteroMultiEdgeAggregator  | [96640, 96640] | [96640, 96640]    | 9,640    |
+2026-11-25 10:03:16 | │    └─(emlps)ModuleList                  | --             | --                | 6,560    |
+2026-11-25 10:03:16 | │    │    └─(0)ModuleDict                 | --             | --                | 3,280    |
+2026-11-25 10:03:16 | │    │    └─(1)ModuleDict                 | --             | --                | 3,280    |
+2026-11-25 10:03:16 | │    └─(norms)ModuleList                  | --             | --                | 80       |
+2026-11-25 10:03:16 | │    │    └─(0)BatchNorm1d                | [96640, 20]    | [96640, 20]       | 40       |
+2026-11-25 10:03:16 | │    │    └─(1)BatchNorm1d                | [96640, 20]    | [96640, 20]       | 40       |
+2026-11-25 10:03:16 | ├─(post_mp)HeteroGNNEdgeHead              | [96640, 96640] | [4095, 1], [4095] | 4,351    |
+2026-11-25 10:03:16 | │    └─(layer_post_mp)Sequential          | [4095, 60]     | [4095, 1]         | 4,351    |
+2026-11-25 10:03:16 | │    │    └─(0)Linear                     | [4095, 60]     | [4095, 50]        | 3,050    |
+2026-11-25 10:03:16 | │    │    └─(1)ReLU                       | [4095, 50]     | [4095, 50]        | --       |
+2026-11-25 10:03:16 | │    │    └─(2)Dropout                    | [4095, 50]     | [4095, 50]        | --       |
+2026-11-25 10:03:16 | │    │    └─(3)Linear                     | [4095, 50]     | [4095, 25]        | 1,275    |
+2026-11-25 10:03:16 | │    │    └─(4)ReLU                       | [4095, 25]     | [4095, 25]        | --       |
+2026-11-25 10:03:16 | │    │    └─(5)Dropout                    | [4095, 25]     | [4095, 25]        | --       |
+2026-11-25 10:03:16 | │    │    └─(6)Linear                     | [4095, 25]     | [4095, 1]         | 26       |
+2026-11-25 10:03:16 +-------------------------------------------+----------------+-------------------+----------+
+2026-11-25 10:08:13 train: {'epoch': 0, 'time_epoch': 77.9947, 'eta': 7721.473, 'eta_hours': 2.1449, 'loss': 0.16813082, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1526, 'accuracy': 0.9962, 'precision': 0.001, 'recall': 0.0038, 'f1': 0.0015, 'macro-f1': 0.4998, 'micro-f1': 0.9962, 'auc': 0.5375, 'pr-auc': 0.0008}
+2026-11-25 10:08:13 ...computing epoch stats took: 1.60s
+2026-11-25 10:08:48 /home/trace0609/miniconda3/envs/megagnn/lib/python3.9/site-packages/sklearn/metrics/_classification.py:1469: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+2026-11-25 10:08:48   _warn_prf(average, modifier, msg_start, len(result))
+2026-11-25 10:08:48 val: {'epoch': 0, 'time_epoch': 33.7407, 'loss': 0.03322075, 'lr': 0, 'params': 79171, 'time_iter': 0.143, 'accuracy': 0.9989, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4997, 'micro-f1': 0.9989, 'auc': 0.9524, 'pr-auc': 0.0197}
+2026-11-25 10:08:48 ...computing epoch stats took: 0.74s
+2026-11-25 10:09:20 /home/trace0609/miniconda3/envs/megagnn/lib/python3.9/site-packages/sklearn/metrics/_classification.py:1469: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+2026-11-25 10:09:20   _warn_prf(average, modifier, msg_start, len(result))
+2026-11-25 10:09:21 test: {'epoch': 0, 'time_epoch': 31.8646, 'loss': 0.05314722, 'lr': 0, 'params': 79171, 'time_iter': 0.151, 'accuracy': 0.9981, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4995, 'micro-f1': 0.9981, 'auc': 0.943, 'pr-auc': 0.0363}
+2026-11-25 10:09:21 ...computing epoch stats took: 0.75s
+2026-11-25 10:09:21 > Epoch 0: took 349.6s (avg 349.6s) | Best so far: epoch 0	train_loss: 0.1681 train_f1: 0.0015	val_loss: 0.0332 val_f1: 0.0000	test_loss: 0.0531 test_f1: 0.0000
+2026-11-25 10:14:18 /home/trace0609/miniconda3/envs/megagnn/lib/python3.9/site-packages/sklearn/metrics/_classification.py:1469: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+2026-11-25 10:14:18   _warn_prf(average, modifier, msg_start, len(result))
+2026-11-25 10:14:19 train: {'epoch': 1, 'time_epoch': 79.2627, 'eta': 7705.6101, 'eta_hours': 2.1404, 'loss': 0.02304523, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1548, 'accuracy': 0.9992, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4998, 'micro-f1': 0.9992, 'auc': 0.9256, 'pr-auc': 0.039}
+2026-11-25 10:14:19 ...computing epoch stats took: 1.51s
+2026-11-25 10:19:15 /home/trace0609/miniconda3/envs/megagnn/lib/python3.9/site-packages/sklearn/metrics/_classification.py:1469: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+2026-11-25 10:19:15   _warn_prf(average, modifier, msg_start, len(result))
+2026-11-25 10:19:16 train: {'epoch': 2, 'time_epoch': 80.9653, 'eta': 7702.533, 'eta_hours': 2.1396, 'loss': 0.01772227, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1581, 'accuracy': 0.9992, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4998, 'micro-f1': 0.9992, 'auc': 0.9689, 'pr-auc': 0.1356}
+2026-11-25 10:19:16 ...computing epoch stats took: 1.48s
+2026-11-25 10:24:09 /home/trace0609/miniconda3/envs/megagnn/lib/python3.9/site-packages/sklearn/metrics/_classification.py:1469: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+2026-11-25 10:24:09   _warn_prf(average, modifier, msg_start, len(result))
+2026-11-25 10:24:10 train: {'epoch': 3, 'time_epoch': 81.096, 'eta': 7663.6469, 'eta_hours': 2.1288, 'loss': 0.01651814, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1584, 'accuracy': 0.9992, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4998, 'micro-f1': 0.9992, 'auc': 0.9778, 'pr-auc': 0.1652}
+2026-11-25 10:24:44 /home/trace0609/miniconda3/envs/megagnn/lib/python3.9/site-packages/sklearn/metrics/_classification.py:1469: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+2026-11-25 10:24:44   _warn_prf(average, modifier, msg_start, len(result))
+2026-11-25 10:24:44 val: {'epoch': 3, 'time_epoch': 33.2889, 'loss': 0.01817184, 'lr': 0, 'params': 79171, 'time_iter': 0.1411, 'accuracy': 0.9989, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4997, 'micro-f1': 0.9989, 'auc': 0.9838, 'pr-auc': 0.2889}
+2026-11-25 10:25:16 /home/trace0609/miniconda3/envs/megagnn/lib/python3.9/site-packages/sklearn/metrics/_classification.py:1469: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+2026-11-25 10:25:16   _warn_prf(average, modifier, msg_start, len(result))
+2026-11-25 10:25:17 test: {'epoch': 3, 'time_epoch': 31.7369, 'loss': 0.025772, 'lr': 0, 'params': 79171, 'time_iter': 0.1504, 'accuracy': 0.9981, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4995, 'micro-f1': 0.9981, 'auc': 0.9879, 'pr-auc': 0.4351}
+2026-11-25 10:25:17 > Epoch 3: took 348.4s (avg 318.1s) | Best so far: epoch 0	train_loss: 0.1681 train_f1: 0.0015	val_loss: 0.0332 val_f1: 0.0000	test_loss: 0.0531 test_f1: 0.0000
+2026-11-25 10:30:16 train: {'epoch': 4, 'time_epoch': 81.0635, 'eta': 7607.2595, 'eta_hours': 2.1131, 'loss': 0.01523906, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1583, 'accuracy': 0.9992, 'precision': 0.4318, 'recall': 0.1218, 'f1': 0.19, 'macro-f1': 0.5948, 'micro-f1': 0.9992, 'auc': 0.9786, 'pr-auc': 0.1948}
+2026-11-25 10:35:15 train: {'epoch': 5, 'time_epoch': 80.1474, 'eta': 7528.2951, 'eta_hours': 2.0912, 'loss': 0.01501122, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1565, 'accuracy': 0.999, 'precision': 0.3821, 'recall': 0.3532, 'f1': 0.3671, 'macro-f1': 0.6833, 'micro-f1': 0.999, 'auc': 0.9797, 'pr-auc': 0.2645}
+2026-11-25 10:40:10 train: {'epoch': 6, 'time_epoch': 79.1422, 'eta': 7435.6382, 'eta_hours': 2.0655, 'loss': 0.01384235, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1546, 'accuracy': 0.9991, 'precision': 0.4455, 'recall': 0.4189, 'f1': 0.4318, 'macro-f1': 0.7157, 'micro-f1': 0.9991, 'auc': 0.9821, 'pr-auc': 0.3542}
+2026-11-25 10:45:09 train: {'epoch': 7, 'time_epoch': 79.9524, 'eta': 7355.6765, 'eta_hours': 2.0432, 'loss': 0.01354315, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1562, 'accuracy': 0.9992, 'precision': 0.5183, 'recall': 0.436, 'f1': 0.4736, 'macro-f1': 0.7366, 'micro-f1': 0.9992, 'auc': 0.9819, 'pr-auc': 0.4064}
+2026-11-25 10:45:44 val: {'epoch': 7, 'time_epoch': 33.9362, 'loss': 0.01410122, 'lr': 0, 'params': 79171, 'time_iter': 0.1438, 'accuracy': 0.9993, 'precision': 0.7118, 'recall': 0.5434, 'f1': 0.6163, 'macro-f1': 0.808, 'micro-f1': 0.9993, 'auc': 0.9855, 'pr-auc': 0.5516}
+2026-11-25 10:46:17 test: {'epoch': 7, 'time_epoch': 32.3371, 'loss': 0.01692844, 'lr': 0, 'params': 79171, 'time_iter': 0.1533, 'accuracy': 0.999, 'precision': 0.7407, 'recall': 0.6952, 'f1': 0.7173, 'macro-f1': 0.8584, 'micro-f1': 0.999, 'auc': 0.9905, 'pr-auc': 0.7026}
+2026-11-25 10:46:17 > Epoch 7: took 359.6s (avg 312.2s) | Best so far: epoch 7	train_loss: 0.0135 train_f1: 0.4736	val_loss: 0.0141 val_f1: 0.6163	test_loss: 0.0169 test_f1: 0.7173
+2026-11-25 10:51:12 train: {'epoch': 8, 'time_epoch': 80.3634, 'eta': 7279.8726, 'eta_hours': 2.0222, 'loss': 0.01291681, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.157, 'accuracy': 0.9993, 'precision': 0.5424, 'recall': 0.4541, 'f1': 0.4943, 'macro-f1': 0.747, 'micro-f1': 0.9993, 'auc': 0.9836, 'pr-auc': 0.4238}
+2026-11-25 10:56:06 train: {'epoch': 9, 'time_epoch': 80.8165, 'eta': 7207.235, 'eta_hours': 2.002, 'loss': 0.01304727, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1578, 'accuracy': 0.9993, 'precision': 0.5772, 'recall': 0.4508, 'f1': 0.5062, 'macro-f1': 0.7529, 'micro-f1': 0.9993, 'auc': 0.9841, 'pr-auc': 0.4304}
+2026-11-25 11:01:00 train: {'epoch': 10, 'time_epoch': 79.8305, 'eta': 7125.1328, 'eta_hours': 1.9792, 'loss': 0.01207295, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1559, 'accuracy': 0.9994, 'precision': 0.6298, 'recall': 0.4655, 'f1': 0.5353, 'macro-f1': 0.7675, 'micro-f1': 0.9994, 'auc': 0.9841, 'pr-auc': 0.4583}
+2026-11-25 11:05:54 train: {'epoch': 11, 'time_epoch': 80.8174, 'eta': 7050.6467, 'eta_hours': 1.9585, 'loss': 0.01245669, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1578, 'accuracy': 0.9994, 'precision': 0.6089, 'recall': 0.4632, 'f1': 0.5261, 'macro-f1': 0.7629, 'micro-f1': 0.9994, 'auc': 0.9845, 'pr-auc': 0.4659}
+2026-11-25 11:06:28 val: {'epoch': 11, 'time_epoch': 33.4692, 'loss': 0.0132474, 'lr': 0, 'params': 79171, 'time_iter': 0.1418, 'accuracy': 0.9992, 'precision': 0.663, 'recall': 0.5888, 'f1': 0.6237, 'macro-f1': 0.8117, 'micro-f1': 0.9992, 'auc': 0.9874, 'pr-auc': 0.5776}
+2026-11-25 11:07:01 test: {'epoch': 11, 'time_epoch': 31.8664, 'loss': 0.01597983, 'lr': 0, 'params': 79171, 'time_iter': 0.151, 'accuracy': 0.9989, 'precision': 0.6962, 'recall': 0.7269, 'f1': 0.7112, 'macro-f1': 0.8553, 'micro-f1': 0.9989, 'auc': 0.9918, 'pr-auc': 0.7277}
+2026-11-25 11:07:01 > Epoch 11: took 355.1s (avg 310.1s) | Best so far: epoch 11	train_loss: 0.0125 train_f1: 0.5261	val_loss: 0.0132 val_f1: 0.6237	test_loss: 0.0160 test_f1: 0.7112
+2026-11-25 11:11:55 train: {'epoch': 12, 'time_epoch': 80.2036, 'eta': 6971.0785, 'eta_hours': 1.9364, 'loss': 0.01285534, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1566, 'accuracy': 0.9993, 'precision': 0.6061, 'recall': 0.4546, 'f1': 0.5195, 'macro-f1': 0.7596, 'micro-f1': 0.9993, 'auc': 0.9846, 'pr-auc': 0.4517}
+2026-11-25 11:16:50 train: {'epoch': 13, 'time_epoch': 80.6831, 'eta': 6894.3651, 'eta_hours': 1.9151, 'loss': 0.01180199, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1576, 'accuracy': 0.9994, 'precision': 0.6285, 'recall': 0.479, 'f1': 0.5436, 'macro-f1': 0.7717, 'micro-f1': 0.9994, 'auc': 0.9856, 'pr-auc': 0.4767}
+2026-11-25 11:21:44 train: {'epoch': 14, 'time_epoch': 79.1034, 'eta': 6808.1709, 'eta_hours': 1.8912, 'loss': 0.01199932, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1545, 'accuracy': 0.9994, 'precision': 0.6673, 'recall': 0.4649, 'f1': 0.548, 'macro-f1': 0.7739, 'micro-f1': 0.9994, 'auc': 0.9862, 'pr-auc': 0.4801}
+2026-11-25 11:26:38 train: {'epoch': 15, 'time_epoch': 81.7418, 'eta': 6736.7146, 'eta_hours': 1.8713, 'loss': 0.01242843, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1597, 'accuracy': 0.9994, 'precision': 0.6549, 'recall': 0.4605, 'f1': 0.5407, 'macro-f1': 0.7702, 'micro-f1': 0.9994, 'auc': 0.9837, 'pr-auc': 0.47}
+2026-11-25 11:27:13 val: {'epoch': 15, 'time_epoch': 34.072, 'loss': 0.01300014, 'lr': 0, 'params': 79171, 'time_iter': 0.1444, 'accuracy': 0.9994, 'precision': 0.7796, 'recall': 0.5598, 'f1': 0.6517, 'macro-f1': 0.8257, 'micro-f1': 0.9994, 'auc': 0.9883, 'pr-auc': 0.5923}
+2026-11-25 11:27:46 test: {'epoch': 15, 'time_epoch': 31.8982, 'loss': 0.01626193, 'lr': 0, 'params': 79171, 'time_iter': 0.1512, 'accuracy': 0.9991, 'precision': 0.7924, 'recall': 0.7014, 'f1': 0.7442, 'macro-f1': 0.8719, 'micro-f1': 0.9991, 'auc': 0.9896, 'pr-auc': 0.7321}
+2026-11-25 11:27:46 > Epoch 15: took 356.3s (avg 309.1s) | Best so far: epoch 15	train_loss: 0.0124 train_f1: 0.5407	val_loss: 0.0130 val_f1: 0.6517	test_loss: 0.0163 test_f1: 0.7442
+2026-11-25 11:32:40 train: {'epoch': 16, 'time_epoch': 79.5942, 'eta': 6653.5627, 'eta_hours': 1.8482, 'loss': 0.01210081, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1555, 'accuracy': 0.9993, 'precision': 0.609, 'recall': 0.4824, 'f1': 0.5384, 'macro-f1': 0.769, 'micro-f1': 0.9993, 'auc': 0.9854, 'pr-auc': 0.4879}
+2026-11-25 11:37:34 train: {'epoch': 17, 'time_epoch': 80.6364, 'eta': 6575.5541, 'eta_hours': 1.8265, 'loss': 0.01175504, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1575, 'accuracy': 0.9994, 'precision': 0.6423, 'recall': 0.4795, 'f1': 0.5491, 'macro-f1': 0.7744, 'micro-f1': 0.9994, 'auc': 0.9864, 'pr-auc': 0.4938}
+2026-11-25 11:42:29 train: {'epoch': 18, 'time_epoch': 81.5826, 'eta': 6501.3025, 'eta_hours': 1.8059, 'loss': 0.01200086, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1593, 'accuracy': 0.9994, 'precision': 0.6458, 'recall': 0.468, 'f1': 0.5427, 'macro-f1': 0.7712, 'micro-f1': 0.9994, 'auc': 0.9852, 'pr-auc': 0.4746}
+2026-11-25 11:47:23 train: {'epoch': 19, 'time_epoch': 80.6422, 'eta': 6422.5564, 'eta_hours': 1.784, 'loss': 0.01209439, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1575, 'accuracy': 0.9994, 'precision': 0.6537, 'recall': 0.4745, 'f1': 0.5499, 'macro-f1': 0.7748, 'micro-f1': 0.9994, 'auc': 0.9862, 'pr-auc': 0.4975}
+2026-11-25 11:47:58 val: {'epoch': 19, 'time_epoch': 33.5557, 'loss': 0.01306377, 'lr': 0, 'params': 79171, 'time_iter': 0.1422, 'accuracy': 0.9993, 'precision': 0.7628, 'recall': 0.5618, 'f1': 0.647, 'macro-f1': 0.8233, 'micro-f1': 0.9993, 'auc': 0.9877, 'pr-auc': 0.5975}
+2026-11-25 11:48:31 test: {'epoch': 19, 'time_epoch': 31.8498, 'loss': 0.01545129, 'lr': 0, 'params': 79171, 'time_iter': 0.1509, 'accuracy': 0.9991, 'precision': 0.7722, 'recall': 0.7238, 'f1': 0.7472, 'macro-f1': 0.8734, 'micro-f1': 0.9991, 'auc': 0.9915, 'pr-auc': 0.7527}
+2026-11-25 11:48:31 > Epoch 19: took 356.6s (avg 308.7s) | Best so far: epoch 15	train_loss: 0.0124 train_f1: 0.5407	val_loss: 0.0130 val_f1: 0.6517	test_loss: 0.0163 test_f1: 0.7442
+2026-11-25 11:53:25 train: {'epoch': 20, 'time_epoch': 80.5332, 'eta': 6343.2196, 'eta_hours': 1.762, 'loss': 0.01222163, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1573, 'accuracy': 0.9994, 'precision': 0.6438, 'recall': 0.4644, 'f1': 0.5396, 'macro-f1': 0.7696, 'micro-f1': 0.9994, 'auc': 0.9852, 'pr-auc': 0.4783}
+2026-11-25 11:58:19 train: {'epoch': 21, 'time_epoch': 78.9495, 'eta': 6258.1592, 'eta_hours': 1.7384, 'loss': 0.01176117, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1542, 'accuracy': 0.9994, 'precision': 0.6661, 'recall': 0.4833, 'f1': 0.5601, 'macro-f1': 0.7799, 'micro-f1': 0.9994, 'auc': 0.9865, 'pr-auc': 0.5105}
+2026-11-25 12:03:10 train: {'epoch': 22, 'time_epoch': 78.0992, 'eta': 6170.7834, 'eta_hours': 1.7141, 'loss': 0.01190517, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1525, 'accuracy': 0.9994, 'precision': 0.6394, 'recall': 0.4775, 'f1': 0.5467, 'macro-f1': 0.7732, 'micro-f1': 0.9994, 'auc': 0.9862, 'pr-auc': 0.4846}
+2026-11-25 12:08:05 train: {'epoch': 23, 'time_epoch': 80.3561, 'eta': 6091.3274, 'eta_hours': 1.692, 'loss': 0.01170001, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1569, 'accuracy': 0.9994, 'precision': 0.6924, 'recall': 0.4829, 'f1': 0.569, 'macro-f1': 0.7843, 'micro-f1': 0.9994, 'auc': 0.9866, 'pr-auc': 0.5083}
+2026-11-25 12:08:39 val: {'epoch': 23, 'time_epoch': 33.8677, 'loss': 0.01274729, 'lr': 0, 'params': 79171, 'time_iter': 0.1435, 'accuracy': 0.9992, 'precision': 0.6249, 'recall': 0.6014, 'f1': 0.6129, 'macro-f1': 0.8062, 'micro-f1': 0.9992, 'auc': 0.9882, 'pr-auc': 0.6003}
+2026-11-25 12:09:12 test: {'epoch': 23, 'time_epoch': 32.1637, 'loss': 0.01582087, 'lr': 0, 'params': 79171, 'time_iter': 0.1524, 'accuracy': 0.9988, 'precision': 0.658, 'recall': 0.7381, 'f1': 0.6957, 'macro-f1': 0.8476, 'micro-f1': 0.9988, 'auc': 0.9906, 'pr-auc': 0.7484}
+2026-11-25 12:09:12 > Epoch 23: took 361.8s (avg 308.5s) | Best so far: epoch 15	train_loss: 0.0124 train_f1: 0.5407	val_loss: 0.0130 val_f1: 0.6517	test_loss: 0.0163 test_f1: 0.7442
+2026-11-25 12:14:07 train: {'epoch': 24, 'time_epoch': 80.7587, 'eta': 6013.0074, 'eta_hours': 1.6703, 'loss': 0.01184695, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1577, 'accuracy': 0.9994, 'precision': 0.6799, 'recall': 0.4772, 'f1': 0.5608, 'macro-f1': 0.7803, 'micro-f1': 0.9994, 'auc': 0.9859, 'pr-auc': 0.5075}
+2026-11-25 12:19:01 train: {'epoch': 25, 'time_epoch': 80.4936, 'eta': 5933.7453, 'eta_hours': 1.6483, 'loss': 0.01155893, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1572, 'accuracy': 0.9994, 'precision': 0.673, 'recall': 0.4933, 'f1': 0.5693, 'macro-f1': 0.7845, 'micro-f1': 0.9994, 'auc': 0.9868, 'pr-auc': 0.5237}
+2026-11-25 12:23:56 train: {'epoch': 26, 'time_epoch': 80.6826, 'eta': 5854.9028, 'eta_hours': 1.6264, 'loss': 0.01131206, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1576, 'accuracy': 0.9994, 'precision': 0.6601, 'recall': 0.4722, 'f1': 0.5505, 'macro-f1': 0.7751, 'micro-f1': 0.9994, 'auc': 0.9872, 'pr-auc': 0.4961}
+2026-11-25 12:28:50 train: {'epoch': 27, 'time_epoch': 80.7524, 'eta': 5776.1084, 'eta_hours': 1.6045, 'loss': 0.01184151, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1577, 'accuracy': 0.9994, 'precision': 0.6915, 'recall': 0.4869, 'f1': 0.5714, 'macro-f1': 0.7856, 'micro-f1': 0.9994, 'auc': 0.9866, 'pr-auc': 0.514}
+2026-11-25 12:29:25 val: {'epoch': 27, 'time_epoch': 33.4819, 'loss': 0.01272895, 'lr': 0, 'params': 79171, 'time_iter': 0.1419, 'accuracy': 0.9993, 'precision': 0.6792, 'recall': 0.5927, 'f1': 0.633, 'macro-f1': 0.8163, 'micro-f1': 0.9993, 'auc': 0.9881, 'pr-auc': 0.6154}
+2026-11-25 12:29:57 test: {'epoch': 27, 'time_epoch': 31.8592, 'loss': 0.01504429, 'lr': 0, 'params': 79171, 'time_iter': 0.151, 'accuracy': 0.9989, 'precision': 0.6858, 'recall': 0.748, 'f1': 0.7156, 'macro-f1': 0.8575, 'micro-f1': 0.9989, 'auc': 0.9925, 'pr-auc': 0.7594}
+2026-11-25 12:29:57 > Epoch 27: took 361.5s (avg 308.9s) | Best so far: epoch 15	train_loss: 0.0124 train_f1: 0.5407	val_loss: 0.0130 val_f1: 0.6517	test_loss: 0.0163 test_f1: 0.7442
+2026-11-25 12:34:52 train: {'epoch': 28, 'time_epoch': 80.2415, 'eta': 5695.9281, 'eta_hours': 1.5822, 'loss': 0.01134423, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1567, 'accuracy': 0.9994, 'precision': 0.6899, 'recall': 0.4935, 'f1': 0.5754, 'macro-f1': 0.7876, 'micro-f1': 0.9994, 'auc': 0.9874, 'pr-auc': 0.5221}
+2026-11-25 12:39:46 train: {'epoch': 29, 'time_epoch': 80.4124, 'eta': 5616.1425, 'eta_hours': 1.56, 'loss': 0.01169972, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1571, 'accuracy': 0.9994, 'precision': 0.6688, 'recall': 0.5, 'f1': 0.5722, 'macro-f1': 0.7859, 'micro-f1': 0.9994, 'auc': 0.9875, 'pr-auc': 0.5207}
+2026-11-25 12:44:40 train: {'epoch': 30, 'time_epoch': 80.2703, 'eta': 5536.0003, 'eta_hours': 1.5378, 'loss': 0.01141459, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1568, 'accuracy': 0.9994, 'precision': 0.6917, 'recall': 0.4707, 'f1': 0.5602, 'macro-f1': 0.7799, 'micro-f1': 0.9994, 'auc': 0.9863, 'pr-auc': 0.4986}
+2026-11-25 12:49:34 train: {'epoch': 31, 'time_epoch': 80.2813, 'eta': 5455.8735, 'eta_hours': 1.5155, 'loss': 0.01162683, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1568, 'accuracy': 0.9994, 'precision': 0.6751, 'recall': 0.4882, 'f1': 0.5666, 'macro-f1': 0.7832, 'micro-f1': 0.9994, 'auc': 0.9869, 'pr-auc': 0.5193}
+2026-11-25 12:50:09 val: {'epoch': 31, 'time_epoch': 33.7782, 'loss': 0.01287014, 'lr': 0, 'params': 79171, 'time_iter': 0.1431, 'accuracy': 0.9991, 'precision': 0.5639, 'recall': 0.6129, 'f1': 0.5874, 'macro-f1': 0.7935, 'micro-f1': 0.9991, 'auc': 0.9882, 'pr-auc': 0.6162}
+2026-11-25 12:50:41 test: {'epoch': 31, 'time_epoch': 31.9235, 'loss': 0.0165166, 'lr': 0, 'params': 79171, 'time_iter': 0.1513, 'accuracy': 0.9984, 'precision': 0.562, 'recall': 0.7592, 'f1': 0.6459, 'macro-f1': 0.8226, 'micro-f1': 0.9984, 'auc': 0.9902, 'pr-auc': 0.7611}
+2026-11-25 12:50:41 > Epoch 31: took 361.3s (avg 309.2s) | Best so far: epoch 15	train_loss: 0.0124 train_f1: 0.5407	val_loss: 0.0130 val_f1: 0.6517	test_loss: 0.0163 test_f1: 0.7442
+2026-11-25 12:55:35 train: {'epoch': 32, 'time_epoch': 80.5049, 'eta': 5376.1913, 'eta_hours': 1.4934, 'loss': 0.01122112, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1572, 'accuracy': 0.9994, 'precision': 0.6721, 'recall': 0.4861, 'f1': 0.5641, 'macro-f1': 0.7819, 'micro-f1': 0.9994, 'auc': 0.9877, 'pr-auc': 0.5131}
+2026-11-25 13:00:30 train: {'epoch': 33, 'time_epoch': 80.7525, 'eta': 5296.9413, 'eta_hours': 1.4714, 'loss': 0.01144321, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1577, 'accuracy': 0.9994, 'precision': 0.6788, 'recall': 0.4905, 'f1': 0.5695, 'macro-f1': 0.7846, 'micro-f1': 0.9994, 'auc': 0.9869, 'pr-auc': 0.5218}
+2026-11-25 13:05:25 train: {'epoch': 34, 'time_epoch': 80.7696, 'eta': 5217.6373, 'eta_hours': 1.4493, 'loss': 0.01166333, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1578, 'accuracy': 0.9994, 'precision': 0.6795, 'recall': 0.4804, 'f1': 0.5628, 'macro-f1': 0.7813, 'micro-f1': 0.9994, 'auc': 0.9875, 'pr-auc': 0.5148}
+2026-11-25 13:10:19 train: {'epoch': 35, 'time_epoch': 80.7964, 'eta': 5138.2993, 'eta_hours': 1.4273, 'loss': 0.01117634, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1578, 'accuracy': 0.9994, 'precision': 0.6529, 'recall': 0.4925, 'f1': 0.5615, 'macro-f1': 0.7806, 'micro-f1': 0.9994, 'auc': 0.9878, 'pr-auc': 0.5232}
+2026-11-25 13:10:54 val: {'epoch': 35, 'time_epoch': 33.7237, 'loss': 0.01267905, 'lr': 0, 'params': 79171, 'time_iter': 0.1429, 'accuracy': 0.9993, 'precision': 0.7243, 'recall': 0.5865, 'f1': 0.6482, 'macro-f1': 0.8239, 'micro-f1': 0.9993, 'auc': 0.9882, 'pr-auc': 0.6207}
+2026-11-25 13:11:26 test: {'epoch': 35, 'time_epoch': 31.7642, 'loss': 0.01558979, 'lr': 0, 'params': 79171, 'time_iter': 0.1505, 'accuracy': 0.999, 'precision': 0.7452, 'recall': 0.7405, 'f1': 0.7428, 'macro-f1': 0.8712, 'micro-f1': 0.999, 'auc': 0.9897, 'pr-auc': 0.7635}
+2026-11-25 13:11:26 > Epoch 35: took 361.7s (avg 309.4s) | Best so far: epoch 15	train_loss: 0.0124 train_f1: 0.5407	val_loss: 0.0130 val_f1: 0.6517	test_loss: 0.0163 test_f1: 0.7442
+2026-11-25 13:16:21 train: {'epoch': 36, 'time_epoch': 80.7366, 'eta': 5058.7808, 'eta_hours': 1.4052, 'loss': 0.01128729, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1577, 'accuracy': 0.9994, 'precision': 0.6775, 'recall': 0.4957, 'f1': 0.5725, 'macro-f1': 0.7861, 'micro-f1': 0.9994, 'auc': 0.9878, 'pr-auc': 0.5316}
+2026-11-25 13:21:16 train: {'epoch': 37, 'time_epoch': 81.1443, 'eta': 4979.8633, 'eta_hours': 1.3833, 'loss': 0.01086206, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1585, 'accuracy': 0.9995, 'precision': 0.7109, 'recall': 0.5069, 'f1': 0.5918, 'macro-f1': 0.7958, 'micro-f1': 0.9995, 'auc': 0.9876, 'pr-auc': 0.5423}
+2026-11-25 13:26:11 train: {'epoch': 38, 'time_epoch': 80.799, 'eta': 4900.2916, 'eta_hours': 1.3612, 'loss': 0.01163669, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1578, 'accuracy': 0.9994, 'precision': 0.644, 'recall': 0.4784, 'f1': 0.549, 'macro-f1': 0.7743, 'micro-f1': 0.9994, 'auc': 0.9872, 'pr-auc': 0.5093}
+2026-11-25 13:31:05 train: {'epoch': 39, 'time_epoch': 80.64, 'eta': 4820.4199, 'eta_hours': 1.339, 'loss': 0.01143195, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1575, 'accuracy': 0.9994, 'precision': 0.6453, 'recall': 0.4928, 'f1': 0.5588, 'macro-f1': 0.7793, 'micro-f1': 0.9994, 'auc': 0.9878, 'pr-auc': 0.5231}
+2026-11-25 13:31:39 val: {'epoch': 39, 'time_epoch': 33.1276, 'loss': 0.0126019, 'lr': 0, 'params': 79171, 'time_iter': 0.1404, 'accuracy': 0.9994, 'precision': 0.8074, 'recall': 0.571, 'f1': 0.6689, 'macro-f1': 0.8343, 'micro-f1': 0.9994, 'auc': 0.9889, 'pr-auc': 0.6168}
+2026-11-25 13:32:12 test: {'epoch': 39, 'time_epoch': 32.3038, 'loss': 0.01562663, 'lr': 0, 'params': 79171, 'time_iter': 0.1531, 'accuracy': 0.9992, 'precision': 0.8212, 'recall': 0.7269, 'f1': 0.7712, 'macro-f1': 0.8854, 'micro-f1': 0.9992, 'auc': 0.9903, 'pr-auc': 0.763}
+2026-11-25 13:32:12 > Epoch 39: took 361.8s (avg 309.6s) | Best so far: epoch 39	train_loss: 0.0114 train_f1: 0.5588	val_loss: 0.0126 val_f1: 0.6689	test_loss: 0.0156 test_f1: 0.7712
+2026-11-25 13:37:07 train: {'epoch': 40, 'time_epoch': 80.9373, 'eta': 4740.9385, 'eta_hours': 1.3169, 'loss': 0.01123628, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1581, 'accuracy': 0.9994, 'precision': 0.6811, 'recall': 0.4931, 'f1': 0.5721, 'macro-f1': 0.7859, 'micro-f1': 0.9994, 'auc': 0.9869, 'pr-auc': 0.5255}
+2026-11-25 13:42:02 train: {'epoch': 41, 'time_epoch': 81.3703, 'eta': 4661.9859, 'eta_hours': 1.295, 'loss': 0.01157441, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1589, 'accuracy': 0.9994, 'precision': 0.7097, 'recall': 0.481, 'f1': 0.5734, 'macro-f1': 0.7865, 'micro-f1': 0.9994, 'auc': 0.9876, 'pr-auc': 0.5178}
+2026-11-25 13:46:57 train: {'epoch': 42, 'time_epoch': 81.0211, 'eta': 4582.4579, 'eta_hours': 1.2729, 'loss': 0.01094611, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1582, 'accuracy': 0.9994, 'precision': 0.6661, 'recall': 0.514, 'f1': 0.5803, 'macro-f1': 0.79, 'micro-f1': 0.9994, 'auc': 0.9882, 'pr-auc': 0.5459}
+2026-11-25 13:51:51 train: {'epoch': 43, 'time_epoch': 80.698, 'eta': 4502.4508, 'eta_hours': 1.2507, 'loss': 0.01146794, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1576, 'accuracy': 0.9994, 'precision': 0.6734, 'recall': 0.4839, 'f1': 0.5632, 'macro-f1': 0.7814, 'micro-f1': 0.9994, 'auc': 0.9877, 'pr-auc': 0.5176}
+2026-11-25 13:52:26 val: {'epoch': 43, 'time_epoch': 33.5711, 'loss': 0.01251047, 'lr': 0, 'params': 79171, 'time_iter': 0.1423, 'accuracy': 0.9993, 'precision': 0.7055, 'recall': 0.6019, 'f1': 0.6496, 'macro-f1': 0.8246, 'micro-f1': 0.9993, 'auc': 0.9886, 'pr-auc': 0.6262}
+2026-11-25 13:52:59 test: {'epoch': 43, 'time_epoch': 32.1136, 'loss': 0.01564912, 'lr': 0, 'params': 79171, 'time_iter': 0.1522, 'accuracy': 0.9989, 'precision': 0.7038, 'recall': 0.7492, 'f1': 0.7258, 'macro-f1': 0.8626, 'micro-f1': 0.9989, 'auc': 0.9902, 'pr-auc': 0.7639}
+2026-11-25 13:52:59 > Epoch 43: took 361.8s (avg 309.8s) | Best so far: epoch 39	train_loss: 0.0114 train_f1: 0.5588	val_loss: 0.0126 val_f1: 0.6689	test_loss: 0.0156 test_f1: 0.7712
+2026-11-25 13:57:54 train: {'epoch': 44, 'time_epoch': 81.2795, 'eta': 4423.1237, 'eta_hours': 1.2286, 'loss': 0.01114286, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1587, 'accuracy': 0.9994, 'precision': 0.6768, 'recall': 0.4947, 'f1': 0.5716, 'macro-f1': 0.7857, 'micro-f1': 0.9994, 'auc': 0.9876, 'pr-auc': 0.5351}
+2026-11-25 14:02:48 train: {'epoch': 45, 'time_epoch': 80.0078, 'eta': 4342.2189, 'eta_hours': 1.2062, 'loss': 0.01104444, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1563, 'accuracy': 0.9994, 'precision': 0.6956, 'recall': 0.5022, 'f1': 0.5833, 'macro-f1': 0.7915, 'micro-f1': 0.9994, 'auc': 0.9878, 'pr-auc': 0.5391}
+2026-11-25 14:07:41 train: {'epoch': 46, 'time_epoch': 79.2307, 'eta': 4260.476, 'eta_hours': 1.1835, 'loss': 0.0112751, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1547, 'accuracy': 0.9994, 'precision': 0.7014, 'recall': 0.5045, 'f1': 0.5869, 'macro-f1': 0.7933, 'micro-f1': 0.9994, 'auc': 0.9878, 'pr-auc': 0.5422}
+2026-11-25 14:12:36 train: {'epoch': 47, 'time_epoch': 80.6932, 'eta': 4180.4221, 'eta_hours': 1.1612, 'loss': 0.01109891, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1576, 'accuracy': 0.9994, 'precision': 0.6661, 'recall': 0.5003, 'f1': 0.5714, 'macro-f1': 0.7856, 'micro-f1': 0.9994, 'auc': 0.9881, 'pr-auc': 0.5292}
+2026-11-25 14:13:10 val: {'epoch': 47, 'time_epoch': 33.8135, 'loss': 0.01290934, 'lr': 0, 'params': 79171, 'time_iter': 0.1433, 'accuracy': 0.9992, 'precision': 0.6164, 'recall': 0.5961, 'f1': 0.6061, 'macro-f1': 0.8028, 'micro-f1': 0.9992, 'auc': 0.9881, 'pr-auc': 0.6083}
+2026-11-25 14:13:43 test: {'epoch': 47, 'time_epoch': 31.5177, 'loss': 0.0166801, 'lr': 0, 'params': 79171, 'time_iter': 0.1494, 'accuracy': 0.9987, 'precision': 0.6163, 'recall': 0.7467, 'f1': 0.6753, 'macro-f1': 0.8373, 'micro-f1': 0.9987, 'auc': 0.9899, 'pr-auc': 0.7543}
+2026-11-25 14:13:43 > Epoch 47: took 361.8s (avg 309.9s) | Best so far: epoch 39	train_loss: 0.0114 train_f1: 0.5588	val_loss: 0.0126 val_f1: 0.6689	test_loss: 0.0156 test_f1: 0.7712
+2026-11-25 14:18:37 train: {'epoch': 48, 'time_epoch': 80.6138, 'eta': 4100.2595, 'eta_hours': 1.139, 'loss': 0.01130737, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1574, 'accuracy': 0.9994, 'precision': 0.6866, 'recall': 0.5068, 'f1': 0.5831, 'macro-f1': 0.7914, 'micro-f1': 0.9994, 'auc': 0.9881, 'pr-auc': 0.5512}
+2026-11-25 14:23:32 train: {'epoch': 49, 'time_epoch': 81.6469, 'eta': 4021.1119, 'eta_hours': 1.117, 'loss': 0.01080183, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1595, 'accuracy': 0.9994, 'precision': 0.6509, 'recall': 0.4834, 'f1': 0.5548, 'macro-f1': 0.7773, 'micro-f1': 0.9994, 'auc': 0.9885, 'pr-auc': 0.5095}
+2026-11-25 14:28:27 train: {'epoch': 50, 'time_epoch': 80.5774, 'eta': 3940.8387, 'eta_hours': 1.0947, 'loss': 0.01089933, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1574, 'accuracy': 0.9994, 'precision': 0.6572, 'recall': 0.5025, 'f1': 0.5695, 'macro-f1': 0.7846, 'micro-f1': 0.9994, 'auc': 0.9889, 'pr-auc': 0.539}
+2026-11-25 14:33:21 train: {'epoch': 51, 'time_epoch': 80.73, 'eta': 3860.6947, 'eta_hours': 1.0724, 'loss': 0.01096625, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1577, 'accuracy': 0.9994, 'precision': 0.6931, 'recall': 0.51, 'f1': 0.5877, 'macro-f1': 0.7937, 'micro-f1': 0.9994, 'auc': 0.9882, 'pr-auc': 0.5543}
+2026-11-25 14:33:56 val: {'epoch': 51, 'time_epoch': 33.865, 'loss': 0.0128981, 'lr': 0, 'params': 79171, 'time_iter': 0.1435, 'accuracy': 0.9993, 'precision': 0.7312, 'recall': 0.583, 'f1': 0.6488, 'macro-f1': 0.8242, 'micro-f1': 0.9993, 'auc': 0.9872, 'pr-auc': 0.6182}
+2026-11-25 14:34:29 test: {'epoch': 51, 'time_epoch': 32.173, 'loss': 0.01642531, 'lr': 0, 'params': 79171, 'time_iter': 0.1525, 'accuracy': 0.999, 'precision': 0.713, 'recall': 0.7356, 'f1': 0.7241, 'macro-f1': 0.8618, 'micro-f1': 0.999, 'auc': 0.989, 'pr-auc': 0.7584}
+2026-11-25 14:34:29 > Epoch 51: took 362.2s (avg 310.0s) | Best so far: epoch 39	train_loss: 0.0114 train_f1: 0.5588	val_loss: 0.0126 val_f1: 0.6689	test_loss: 0.0156 test_f1: 0.7712
+2026-11-25 14:39:24 train: {'epoch': 52, 'time_epoch': 80.9946, 'eta': 3780.7633, 'eta_hours': 1.0502, 'loss': 0.01127966, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1582, 'accuracy': 0.9994, 'precision': 0.6604, 'recall': 0.4921, 'f1': 0.564, 'macro-f1': 0.7818, 'micro-f1': 0.9994, 'auc': 0.9879, 'pr-auc': 0.5363}
+2026-11-25 14:44:19 train: {'epoch': 53, 'time_epoch': 80.611, 'eta': 3700.4656, 'eta_hours': 1.0279, 'loss': 0.0109455, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1574, 'accuracy': 0.9994, 'precision': 0.6991, 'recall': 0.515, 'f1': 0.5931, 'macro-f1': 0.7964, 'micro-f1': 0.9994, 'auc': 0.9884, 'pr-auc': 0.5484}
+2026-11-25 14:49:13 train: {'epoch': 54, 'time_epoch': 80.8938, 'eta': 3620.388, 'eta_hours': 1.0057, 'loss': 0.01094228, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.158, 'accuracy': 0.9994, 'precision': 0.6558, 'recall': 0.5133, 'f1': 0.5759, 'macro-f1': 0.7878, 'micro-f1': 0.9994, 'auc': 0.9891, 'pr-auc': 0.5454}
+2026-11-25 14:54:08 train: {'epoch': 55, 'time_epoch': 80.8403, 'eta': 3540.2392, 'eta_hours': 0.9834, 'loss': 0.01101794, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1579, 'accuracy': 0.9994, 'precision': 0.6565, 'recall': 0.5031, 'f1': 0.5696, 'macro-f1': 0.7847, 'micro-f1': 0.9994, 'auc': 0.9884, 'pr-auc': 0.5372}
+2026-11-25 14:54:42 val: {'epoch': 55, 'time_epoch': 33.5088, 'loss': 0.01263075, 'lr': 0, 'params': 79171, 'time_iter': 0.142, 'accuracy': 0.9994, 'precision': 0.7647, 'recall': 0.5898, 'f1': 0.6659, 'macro-f1': 0.8328, 'micro-f1': 0.9994, 'auc': 0.9882, 'pr-auc': 0.6252}
+2026-11-25 14:55:15 test: {'epoch': 55, 'time_epoch': 31.9755, 'loss': 0.01889256, 'lr': 0, 'params': 79171, 'time_iter': 0.1515, 'accuracy': 0.9991, 'precision': 0.7561, 'recall': 0.7312, 'f1': 0.7435, 'macro-f1': 0.8715, 'micro-f1': 0.9991, 'auc': 0.9863, 'pr-auc': 0.7443}
+2026-11-25 14:55:15 > Epoch 55: took 361.9s (avg 310.1s) | Best so far: epoch 39	train_loss: 0.0114 train_f1: 0.5588	val_loss: 0.0126 val_f1: 0.6689	test_loss: 0.0156 test_f1: 0.7712
+2026-11-25 15:00:10 train: {'epoch': 56, 'time_epoch': 80.7483, 'eta': 3459.9967, 'eta_hours': 0.9611, 'loss': 0.01113015, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1577, 'accuracy': 0.9994, 'precision': 0.668, 'recall': 0.4982, 'f1': 0.5707, 'macro-f1': 0.7852, 'micro-f1': 0.9994, 'auc': 0.9892, 'pr-auc': 0.539}
+2026-11-25 15:05:05 train: {'epoch': 57, 'time_epoch': 81.2118, 'eta': 3380.0724, 'eta_hours': 0.9389, 'loss': 0.0109351, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1586, 'accuracy': 0.9994, 'precision': 0.6788, 'recall': 0.4962, 'f1': 0.5733, 'macro-f1': 0.7865, 'micro-f1': 0.9994, 'auc': 0.9883, 'pr-auc': 0.5281}
+2026-11-25 15:10:00 train: {'epoch': 58, 'time_epoch': 81.0645, 'eta': 3300.0021, 'eta_hours': 0.9167, 'loss': 0.01101865, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1583, 'accuracy': 0.9994, 'precision': 0.6895, 'recall': 0.5073, 'f1': 0.5845, 'macro-f1': 0.7921, 'micro-f1': 0.9994, 'auc': 0.9884, 'pr-auc': 0.5493}
+2026-11-25 15:14:54 train: {'epoch': 59, 'time_epoch': 80.4231, 'eta': 3219.4711, 'eta_hours': 0.8943, 'loss': 0.01064236, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1571, 'accuracy': 0.9995, 'precision': 0.6925, 'recall': 0.5084, 'f1': 0.5864, 'macro-f1': 0.793, 'micro-f1': 0.9995, 'auc': 0.9892, 'pr-auc': 0.5453}
+2026-11-25 15:15:29 val: {'epoch': 59, 'time_epoch': 33.7477, 'loss': 0.0125737, 'lr': 0, 'params': 79171, 'time_iter': 0.143, 'accuracy': 0.9993, 'precision': 0.6829, 'recall': 0.5971, 'f1': 0.6371, 'macro-f1': 0.8184, 'micro-f1': 0.9993, 'auc': 0.9883, 'pr-auc': 0.6143}
+2026-11-25 15:16:02 test: {'epoch': 59, 'time_epoch': 32.1662, 'loss': 0.01805093, 'lr': 0, 'params': 79171, 'time_iter': 0.1524, 'accuracy': 0.9988, 'precision': 0.6654, 'recall': 0.7443, 'f1': 0.7026, 'macro-f1': 0.851, 'micro-f1': 0.9988, 'auc': 0.988, 'pr-auc': 0.7563}
+2026-11-25 15:16:02 > Epoch 59: took 361.7s (avg 310.2s) | Best so far: epoch 39	train_loss: 0.0114 train_f1: 0.5588	val_loss: 0.0126 val_f1: 0.6689	test_loss: 0.0156 test_f1: 0.7712
+2026-11-25 15:20:56 train: {'epoch': 60, 'time_epoch': 80.9272, 'eta': 3139.2659, 'eta_hours': 0.872, 'loss': 0.01101191, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1581, 'accuracy': 0.9994, 'precision': 0.6753, 'recall': 0.5089, 'f1': 0.5804, 'macro-f1': 0.7901, 'micro-f1': 0.9994, 'auc': 0.9888, 'pr-auc': 0.5545}
+2026-11-25 15:25:51 train: {'epoch': 61, 'time_epoch': 80.5815, 'eta': 3058.8255, 'eta_hours': 0.8497, 'loss': 0.01066613, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1574, 'accuracy': 0.9994, 'precision': 0.6675, 'recall': 0.5093, 'f1': 0.5778, 'macro-f1': 0.7887, 'micro-f1': 0.9994, 'auc': 0.9892, 'pr-auc': 0.5439}
+2026-11-25 15:30:46 train: {'epoch': 62, 'time_epoch': 80.9873, 'eta': 2978.619, 'eta_hours': 0.8274, 'loss': 0.01062164, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1582, 'accuracy': 0.9994, 'precision': 0.6824, 'recall': 0.5068, 'f1': 0.5816, 'macro-f1': 0.7907, 'micro-f1': 0.9994, 'auc': 0.9894, 'pr-auc': 0.559}
+2026-11-25 15:35:41 train: {'epoch': 63, 'time_epoch': 81.0812, 'eta': 2898.4409, 'eta_hours': 0.8051, 'loss': 0.01100681, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1584, 'accuracy': 0.9994, 'precision': 0.6612, 'recall': 0.4963, 'f1': 0.567, 'macro-f1': 0.7834, 'micro-f1': 0.9994, 'auc': 0.9883, 'pr-auc': 0.5414}
+2026-11-25 15:36:15 val: {'epoch': 63, 'time_epoch': 33.8338, 'loss': 0.01273833, 'lr': 0, 'params': 79171, 'time_iter': 0.1434, 'accuracy': 0.9994, 'precision': 0.7732, 'recall': 0.5859, 'f1': 0.6667, 'macro-f1': 0.8332, 'micro-f1': 0.9994, 'auc': 0.988, 'pr-auc': 0.6249}
+2026-11-25 15:36:48 test: {'epoch': 63, 'time_epoch': 31.8259, 'loss': 0.02144616, 'lr': 0, 'params': 79171, 'time_iter': 0.1508, 'accuracy': 0.999, 'precision': 0.7445, 'recall': 0.7163, 'f1': 0.7301, 'macro-f1': 0.8648, 'micro-f1': 0.999, 'auc': 0.9838, 'pr-auc': 0.7207}
+2026-11-25 15:36:48 > Epoch 63: took 362.1s (avg 310.3s) | Best so far: epoch 39	train_loss: 0.0114 train_f1: 0.5588	val_loss: 0.0126 val_f1: 0.6689	test_loss: 0.0156 test_f1: 0.7712
+2026-11-25 15:41:43 train: {'epoch': 64, 'time_epoch': 80.2732, 'eta': 2817.7999, 'eta_hours': 0.7827, 'loss': 0.01096064, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1568, 'accuracy': 0.9994, 'precision': 0.6608, 'recall': 0.5175, 'f1': 0.5804, 'macro-f1': 0.7901, 'micro-f1': 0.9994, 'auc': 0.9887, 'pr-auc': 0.5532}
+2026-11-25 15:46:38 train: {'epoch': 65, 'time_epoch': 80.3047, 'eta': 2737.1863, 'eta_hours': 0.7603, 'loss': 0.01071162, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1568, 'accuracy': 0.9994, 'precision': 0.6446, 'recall': 0.516, 'f1': 0.5732, 'macro-f1': 0.7864, 'micro-f1': 0.9994, 'auc': 0.9893, 'pr-auc': 0.5626}
+2026-11-25 15:51:32 train: {'epoch': 66, 'time_epoch': 81.3825, 'eta': 2657.1128, 'eta_hours': 0.7381, 'loss': 0.01086333, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.159, 'accuracy': 0.9994, 'precision': 0.6204, 'recall': 0.4929, 'f1': 0.5494, 'macro-f1': 0.7745, 'micro-f1': 0.9994, 'auc': 0.9882, 'pr-auc': 0.5238}
+2026-11-25 15:56:27 train: {'epoch': 67, 'time_epoch': 80.4453, 'eta': 2576.5598, 'eta_hours': 0.7157, 'loss': 0.01078339, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1571, 'accuracy': 0.9994, 'precision': 0.6606, 'recall': 0.5186, 'f1': 0.581, 'macro-f1': 0.7904, 'micro-f1': 0.9994, 'auc': 0.9892, 'pr-auc': 0.5645}
+2026-11-25 15:57:02 val: {'epoch': 67, 'time_epoch': 34.2056, 'loss': 0.01270425, 'lr': 0, 'params': 79171, 'time_iter': 0.1449, 'accuracy': 0.9992, 'precision': 0.6283, 'recall': 0.6126, 'f1': 0.6204, 'macro-f1': 0.81, 'micro-f1': 0.9992, 'auc': 0.9878, 'pr-auc': 0.6258}
+2026-11-25 15:57:35 test: {'epoch': 67, 'time_epoch': 31.8029, 'loss': 0.01889267, 'lr': 0, 'params': 79171, 'time_iter': 0.1507, 'accuracy': 0.9987, 'precision': 0.6188, 'recall': 0.7548, 'f1': 0.6801, 'macro-f1': 0.8397, 'micro-f1': 0.9987, 'auc': 0.9876, 'pr-auc': 0.7587}
+2026-11-25 15:57:35 > Epoch 67: took 357.2s (avg 310.1s) | Best so far: epoch 39	train_loss: 0.0114 train_f1: 0.5588	val_loss: 0.0126 val_f1: 0.6689	test_loss: 0.0156 test_f1: 0.7712
+2026-11-25 15:59:25 STOPPED BY EARLY-STOP RULE

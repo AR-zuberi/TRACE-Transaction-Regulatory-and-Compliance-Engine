@@ -1,0 +1,103 @@
+{
+ "test_cut": "2022-09-11",
+ "scores": [
+  "/Users/abdulrehmanzuberi/Downloads/TRACE-FYP/data/mega_pna_no_payment_format_hi_small_kaggle_t4_2026-12-12/seed0/extracted/mega_pna_edge_scores/mega_pna_no_payment_format_hi_small_seed0_epoch63_edge_scores_val_test.csv.gz",
+  "/Users/abdulrehmanzuberi/Downloads/TRACE-FYP/data/mega_pna_no_payment_format_hi_small_kaggle_t4_2026-12-12/seed1/extracted/mega_pna_edge_scores/mega_pna_no_payment_format_hi_small_seed1_epoch63_edge_scores_val_test.csv.gz",
+  "/Users/abdulrehmanzuberi/Downloads/TRACE-FYP/data/mega_pna_no_payment_format_hi_small_kaggle_t4_2026-12-12/seed2/extracted/mega_pna_edge_scores/mega_pna_no_payment_format_hi_small_seed2_epoch47_edge_scores_val_test.csv.gz"
+ ],
+ "per_seed": {
+  "mega_pna_no_payment_format_hi_small_seed0_epoch63_edge_scores_val_test.csv.gz": {
+   "account_level_test": {
+    "accounts": 354590,
+    "accounts_scored": 353765,
+    "laundering_accounts": 1940,
+    "pr_auc_average_precision": 0.6251,
+    "pr_auc_trapezoid_auc_recall_precision": 0.6251
+   },
+   "e1_full_test": {
+    "transfers_scored": 863059,
+    "laundering_scored": 1611,
+    "f1_at_0.5": 0.5509,
+    "pr_auc": 0.673
+   },
+   "e1_test_before_cut": {
+    "transfers_scored": 861951,
+    "laundering_scored": 956,
+    "f1_at_0.5": 0.3791,
+    "pr_auc": 0.4982
+   }
+  },
+  "mega_pna_no_payment_format_hi_small_seed1_epoch63_edge_scores_val_test.csv.gz": {
+   "account_level_test": {
+    "accounts": 354590,
+    "accounts_scored": 353765,
+    "laundering_accounts": 1940,
+    "pr_auc_average_precision": 0.6407,
+    "pr_auc_trapezoid_auc_recall_precision": 0.6406
+   },
+   "e1_full_test": {
+    "transfers_scored": 863059,
+    "laundering_scored": 1611,
+    "f1_at_0.5": 0.5676,
+    "pr_auc": 0.6683
+   },
+   "e1_test_before_cut": {
+    "transfers_scored": 861951,
+    "laundering_scored": 956,
+    "f1_at_0.5": 0.4018,
+    "pr_auc": 0.511
+   }
+  },
+  "mega_pna_no_payment_format_hi_small_seed2_epoch47_edge_scores_val_test.csv.gz": {
+   "account_level_test": {
+    "accounts": 354590,
+    "accounts_scored": 353765,
+    "laundering_accounts": 1940,
+    "pr_auc_average_precision": 0.6896,
+    "pr_auc_trapezoid_auc_recall_precision": 0.6896
+   },
+   "e1_full_test": {
+    "transfers_scored": 863059,
+    "laundering_scored": 1611,
+    "f1_at_0.5": 0.683,
+    "pr_auc": 0.7077
+   },
+   "e1_test_before_cut": {
+    "transfers_scored": 861951,
+    "laundering_scored": 956,
+    "f1_at_0.5": 0.5345,
+    "pr_auc": 0.5617
+   }
+  }
+ },
+ "mean_sd_over_seeds": {
+  "account_pr_auc_average_precision": {
+   "mean": 0.6518,
+   "sd": 0.0337
+  },
+  "account_pr_auc_trapezoid": {
+   "mean": 0.6518,
+   "sd": 0.0337
+  },
+  "e1_full_test_f1": {
+   "mean": 0.6005,
+   "sd": 0.0719
+  },
+  "e1_full_test_pr_auc": {
+   "mean": 0.683,
+   "sd": 0.0215
+  },
+  "e1_before_cut_f1": {
+   "mean": 0.4385,
+   "sd": 0.0839
+  },
+  "e1_before_cut_pr_auc": {
+   "mean": 0.5236,
+   "sd": 0.0336
+  }
+ },
+ "target_O3_node_pr_auc_ge_0.70": {
+  "account_pr_auc_average_precision": "fail",
+  "account_pr_auc_trapezoid": "fail"
+ }
+}

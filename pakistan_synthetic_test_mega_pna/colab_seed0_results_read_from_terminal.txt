@@ -1,0 +1,9 @@
+MEGA-PNA on Pakistan synthetic mule network, Google Colab T4, seed 0, 24 epochs, best val F1 epoch 23 (val F1 0.5931, training-log test F1 0.4857, PR-AUC 0.3688, AUC 0.9989)
+Export self-check: test F1 0.4906, PR-AUC 0.3760, OK. Threshold from validation: 0.62. Test: 114 fraud, 199,222 transfers.
+method                         F1      precision recall  caught false_alarms
+MEGA (val threshold 0.62)      0.4902  0.5556    0.4386  50     40
+MEGA (0.5)                     0.4906  0.5306    0.4561  52     46
+union MEGA OR CNIC             0.4785  0.5263    0.4386  50     45
+union MEGA OR CNIC OR device   0.0289  0.0149    0.4649  53     3496
+recall by mule typology (MEGA, val threshold): dormant_active 40/85, fan_in_fan_out 7/16, layered_chain 3/3, smurfing 0/8, kameti 0/1, remittance 0/1
+Epoch curve (val F1 / test F1): e0 0/0, e3 .493/.385, e7 .558/.444, e11 .581/.477, e15 .582/.489, e19 .590/.458, e23 .593/.486

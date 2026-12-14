@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="1024" height="1024" role="img" aria-label="TR@CE logo: the @ drawn as a ring of linked accounts">
+  <title>TR@CE</title>
+  <!-- inner ring: the mule ring TR@CE catches -->
+  <circle cx="50" cy="50" r="13.5" fill="none" stroke="#0B6E5F" stroke-width="10"/>
+  <!-- outer path: money moving from account to account -->
+  <path d="M63.5,35 V56 C63.5,64.5 68.5,68.5 75.5,67.8 C82,67.2 86.4,64 88.6,60.4 A40,40 0 1 0 60.4,88.6" fill="none" stroke="#0F1B2D" stroke-width="9.5" stroke-linecap="round"/>
+  <!-- accounts along the path -->
+  <circle cx="80.6" cy="24.3" r="8.5" fill="#0F1B2D"/>
+  <circle cx="30" cy="15.4" r="8.5" fill="#0F1B2D"/>
+  <circle cx="12.4" cy="63.7" r="8.5" fill="#0F1B2D"/>
+  <!-- cash-out account, caught -->
+  <circle cx="60.4" cy="88.6" r="10" fill="#0B6E5F"/>
+</svg>

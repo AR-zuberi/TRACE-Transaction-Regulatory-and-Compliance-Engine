@@ -1,0 +1,37 @@
+2026-12-01 09:56:52 autosave started for mega_pna_seed2_100_epochs (training session mega_seed2)
+2026-12-01 10:04:22 new validation point (1 total)
+2026-12-01 10:04:27 saved + pushed
+2026-12-01 10:20:27 new validation point (2 total)
+2026-12-01 10:20:33 saved + pushed
+2026-12-01 10:41:03 new validation point (3 total)
+2026-12-01 10:41:07 saved + pushed
+2026-12-01 11:01:37 new validation point (4 total)
+2026-12-01 11:01:45 saved + pushed
+2026-12-01 11:22:15 new validation point (5 total)
+2026-12-01 11:22:20 saved + pushed
+2026-12-01 11:43:20 new validation point (6 total)
+2026-12-01 11:43:24 saved + pushed
+2026-12-01 12:03:55 new validation point (7 total)
+2026-12-01 12:04:01 saved + pushed
+2026-12-01 12:24:31 new validation point (8 total)
+2026-12-01 12:24:36 saved + pushed
+2026-12-01 12:45:06 new validation point (9 total)
+2026-12-01 12:45:11 saved + pushed
+2026-12-01 13:06:12 new validation point (10 total)
+2026-12-01 13:06:18 saved + pushed
+2026-12-01 13:26:48 new validation point (11 total)
+2026-12-01 13:26:52 saved + pushed
+2026-12-01 13:47:23 new validation point (12 total)
+2026-12-01 13:47:27 saved + pushed
+2026-12-01 14:07:57 new validation point (13 total)
+2026-12-01 14:08:08 saved + pushed
+2026-12-01 14:29:08 new validation point (14 total)
+2026-12-01 14:29:12 saved + pushed
+2026-12-01 14:49:43 new validation point (15 total)
+2026-12-01 14:49:47 saved + pushed
+2026-12-01 15:10:17 new validation point (16 total)
+2026-12-01 15:10:23 saved + pushed
+2026-12-01 15:31:04 new validation point (17 total)
+2026-12-01 15:31:08 saved + pushed
+2026-12-01 15:31:08 early-stop rule fired: - EARLY_STOP: yes (validation stalled (F1 and PR-AUC))
+2026-12-01 15:31:19 final save + push done; autosave exiting

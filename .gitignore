@@ -1,0 +1,16 @@
+# data and caches (never commit)
+*.csv
+*.pt
+*.parquet
+data/
+# model checkpoints (only the best-validation one per run is kept, under results/)
+*.ckpt
+# credentials / env
+.env
+*.key
+.claude/settings.local.json
+# python
+__pycache__/
+*.pyc
+!results/*/best_model_checkpoint/*.ckpt
+kaggle/upload/
